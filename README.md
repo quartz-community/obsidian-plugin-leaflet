@@ -108,7 +108,8 @@ parameters are ignored: `markerFile`, `markerFolder`, `markerTag`, `filterTag`, 
 `geojson`, `geojsonFolder`, `geojsonColor`, `gpx`, `gpxFolder`, `gpxMarkers`, `gpxColor`,
 `imageOverlay`, `tileOverlay`, `draw`, `drawColor`, `lock`, `showAllMarkers`, `zoomFeatures`,
 `preserveAspect`, `distanceMultiplier`, marker icons, distance measuring and the initiative
-tracker. Maps in hover previews (popovers) are not drawn.
+tracker. Maps in hover previews (popovers) are drawn from Quartz 5.6 on; with older
+versions the preview shows an empty box.
 
 ## How it works
 

@@ -311,12 +311,14 @@ async function mount(L: L, root: HTMLElement, cfg: MapConfig) {
 // new one and may reuse a map's element for the next page's map, dropping the attribute.
 const MOUNTED = "data-leaflet-mounted";
 
-async function mountAll() {
+/**
+ * Mounts the maps in `scope`: the page (maps in popover previews are left to their `popover`
+ * event), or one popover preview.
+ */
+async function mountAll(scope: Document | Element = document) {
   const roots = [
-    ...document.querySelectorAll<HTMLElement>(
-      `.leaflet-map[data-leaflet-config]:not([${MOUNTED}])`,
-    ),
-  ].filter((r) => !r.closest(".popover"));
+    ...scope.querySelectorAll<HTMLElement>(`.leaflet-map[data-leaflet-config]:not([${MOUNTED}])`),
+  ].filter((r) => scope !== document || !r.closest(".popover"));
   if (roots.length === 0) return;
   roots.forEach((r) => r.setAttribute(MOUNTED, ""));
   let L: L;
@@ -350,5 +352,11 @@ async function mountAll() {
 if (!window.__quartzLeaflet) {
   window.__quartzLeaflet = true;
   document.addEventListener("nav", () => void mountAll());
+  // A popover preview (Quartz 5.6+) of a page with a map: mount the maps in that preview. The
+  // preview is removed on the next navigation, whose cleanup removes its maps.
+  document.addEventListener("popover", (event) => {
+    const element = (event as CustomEvent<{ element?: HTMLElement }>).detail?.element;
+    if (element) void mountAll(element);
+  });
   void mountAll();
 }
