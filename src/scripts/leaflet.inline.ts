@@ -355,7 +355,7 @@ if (!window.__quartzLeaflet) {
   // A popover preview (Quartz 5.6+) of a page with a map: mount the maps in that preview. The
   // preview is removed on the next navigation, whose cleanup removes its maps.
   document.addEventListener("popover", (event) => {
-    const element = (event as CustomEvent<{ element?: HTMLElement }>).detail?.element;
+    const element = event.detail?.element;
     if (element) void mountAll(element);
   });
   void mountAll();
