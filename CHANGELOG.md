@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+### Patch Changes
+
+- e41c8f1: Maps are drawn in popover previews instead of an empty box (needs Quartz 5.6, which announces previews with a `popover` event).
+
 ## 1.1.0
 
 ### Minor Changes
